@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Finance Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <h1>💰 Personal Finance Dashboard</h1>
+    </header>
+
+    <!-- Dashboard Summary Section -->
+    <section class="summary-section">
+      <div class="card total-balance">
+        <h3>Total Balance</h3>
+        <p id="total-balance">₹0</p>
+      </div>
+      <div class="card income">
+        <h3>Total Income</h3>
+        <p id="total-income">₹0</p>
+      </div>
+      <div class="card expense">
+        <h3>Total Expenses</h3>
+        <p id="total-expense">₹0</p>
+      </div>
+      <div class="card investment">
+        <h3>Investments</h3>
+        <p>Coming Soon</p>
+      </div>
+    </section>
+
+    <!-- Transaction Management -->
+    <section class="transaction-section">
+      <h2>Add New Transaction</h2>
+      <form id="transaction-form">
+        <input type="text" id="desc" placeholder="Transaction title" required />
+        <input type="number" id="amount" placeholder="Amount" required />
+        <select id="category" required>
+          <option value="">Select Category</option>
+          <option value="Income">Income</option>
+          <option value="Food">Food</option>
+          <option value="Rent">Rent</option>
+          <option value="Travel">Travel</option>
+          <option value="Investment">Investment</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="type" required>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <button type="submit">Add Transaction</button>
+      </form>
+
+      <h3>Transaction History</h3>
+      <table id="transaction-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="transaction-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+      <h2>Financial Overview</h2>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h4>Expense Breakdown</h4>
+          <canvas id="expenseChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4>Income vs Expenses</h4>
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
